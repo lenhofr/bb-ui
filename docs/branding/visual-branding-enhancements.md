@@ -14,9 +14,9 @@ A curated set of enhancements to strengthen the Barrister Booster brand across t
 
 ## 1) Core Identity
 
-- [ ] Replace favicon with `bb_logo.png` (export as 32x32/48x48/512x512)
-- [ ] Add `<meta name="theme-color" content="#1e3a5f">` for mobile PWA chrome
-- [ ] Ensure logo placement: app home, Admin, Customer, Demo headers
+- [x] Replace favicon with `bb_logo.png` (currently used for icon/shortcut/apple; export dedicated sizes next)
+- [x] Add `<meta name="theme-color" content="#1e3a5f">` for mobile PWA chrome (via Next.js viewport export)
+- [x] Ensure logo placement: app home, Admin, Customer, Demo headers (centralized `Logo` component, rounded variant)
 - [ ] Create monochrome/knockout variants (white on navy, navy on white)
 
 ### Color Tokens (OKLCH)
@@ -47,8 +47,8 @@ A curated set of enhancements to strengthen the Barrister Booster brand across t
 
 ## 4) Components & States
 
-- [ ] Buttons: Primary navy; outline uses navy border/text; hover = navy-dark
-- [ ] Links: Navy default, underline on hover; visited state slightly muted
+- [x] Buttons: Primary navy; outline uses navy border/text; hover = navy-dark (centralized in `ui/button.tsx` variants)
+- [x] Links: Navy default, underline on hover; visited state slightly muted (global styles in `globals.css`)
 - [ ] Inputs: Navy focus ring; subtle silver borders; rounded-sm corners
 - [ ] Cards: Accent left border in brand colors per section
 - [ ] Badges: Status system (Approved, Pending, Rejected) with brand-aligned colors
@@ -100,15 +100,15 @@ A curated set of enhancements to strengthen the Barrister Booster brand across t
 
 ## 10) Implementation Notes (Tailwind v4)
 
-- Use OKLCH color values inline: `bg-[oklch(0.25_0.08_255)]`
-- Define CSS custom properties in `src/app/globals.css` and map via `@theme inline` if desired
-- Prefer utility classes for quick iterations; extract to components once stable
+- Prefer brand tokens via CSS variables mapped to Tailwind theme (see `bb-mocks/src/app/globals.css`).
+- Avoid raw OKLCH in component classes; keep OKLCH only in docs/palette references.
+- Centralize shared visuals: use the `Logo` component and `ui/button.tsx` variants for consistency.
 
 ---
 
 ## Suggested Milestones
 
-1. Foundation (1–2h)
+1. Foundation (1–2h) — Completed
    - Favicon + meta, header logo placement, primary/outline buttons, link styles
 2. Navigation + Components (2–3h)
    - Sidebars, cards, inputs, tables, badges
@@ -121,5 +121,6 @@ A curated set of enhancements to strengthen the Barrister Booster brand across t
 
 - Logo file: `/bb-mocks/public/bb_logo.png`
 - Brand tokens defined in: `bb-mocks/src/app/globals.css`
-- Pages to verify: `/` (menu), Admin, Customer, Demo
+- Logo component: `bb-mocks/src/components/Logo.tsx`
+- Pages to verify: `/` (menu), Admin, Customer, Demo, `/preview`
 
