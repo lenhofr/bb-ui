@@ -5,6 +5,7 @@ import { Card, CardContent } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
+import Logo from '@/components/Logo'
 import { 
   CheckCircle,
   TrendingUp,
@@ -27,7 +28,7 @@ export default function DemoSite() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center py-6">
             <div className="flex items-center space-x-3">
-              <img src="/bb_logo.png" alt="Barrister Booster" className="h-10 w-auto" />
+              <Logo size={40} shape="rounded" />
               <h1 className="text-3xl font-bold text-[oklch(0.25_0.08_255)]">Barrister Booster</h1>
               <Badge className="ml-3 bg-[oklch(0.7_0.02_220)] text-[oklch(0.25_0.08_255)]" variant="secondary">barristerbooster.com</Badge>
             </div>

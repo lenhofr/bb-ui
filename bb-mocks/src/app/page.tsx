@@ -6,6 +6,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import AdminPortal from '@/components/AdminPortal'
 import CustomerPortal from '@/components/CustomerPortal'
 import DemoSite from '@/components/DemoSite'
+import Logo from '@/components/Logo'
 
 export default function Home() {
   const [activeView, setActiveView] = useState('demo')
@@ -34,7 +35,7 @@ export default function Home() {
       <div className="max-w-6xl mx-auto">
         <div className="text-center mb-12">
           <div className="flex items-center justify-center space-x-4 mb-6">
-            <img src="/bb_logo.png" alt="Barrister Booster" className="h-16 w-auto" />
+            <Logo size={56} shape="rounded" />
             <div>
               <h1 className="text-4xl font-bold text-[oklch(0.25_0.08_255)] mb-2">
                 Barrister Booster

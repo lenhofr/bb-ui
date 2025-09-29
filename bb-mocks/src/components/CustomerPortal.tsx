@@ -5,6 +5,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
+import Logo from '@/components/Logo'
 import { 
   FileText, 
   Settings, 
@@ -25,20 +26,20 @@ export default function CustomerPortal() {
   return (
     <div className="min-h-screen bg-gray-50">
       {/* Header */}
-      <header className="bg-white border-b-2 border-[oklch(0.25_0.08_255)] shadow-sm">
+  <header className="bg-white border-b-2 border-brand shadow-sm">
         <div className="px-6 py-4 flex items-center justify-between">
           <div className="flex items-center space-x-4">
-            <h1 className="text-2xl font-bold text-[oklch(0.25_0.08_255)]">Johnson & Associates</h1>
+            <h1 className="text-2xl font-bold text-brand">Johnson & Associates</h1>
             <div className="flex items-center space-x-2">
-              <Badge variant="secondary" className="bg-[oklch(0.7_0.02_220)] text-[oklch(0.25_0.08_255)]">Powered by</Badge>
-              <img src="/bb_logo.png" alt="Barrister Booster" className="h-6 w-auto" />
+              <Badge variant="secondary" className="bg-brand-muted text-brand">Powered by</Badge>
+              <Logo size={24} shape="rounded" />
             </div>
           </div>
           <div className="flex items-center space-x-4">
-            <Button variant="ghost" size="icon" className="text-[oklch(0.25_0.08_255)] hover:bg-[oklch(0.85_0.01_220)]">
+            <Button variant="ghost" size="icon" className="text-brand hover:bg-brand-muted-soft">
               <Search className="h-4 w-4" />
             </Button>
-            <Button variant="ghost" size="icon" className="relative text-[oklch(0.25_0.08_255)] hover:bg-[oklch(0.85_0.01_220)]">
+            <Button variant="ghost" size="icon" className="relative text-brand hover:bg-brand-muted-soft">
               <Bell className="h-4 w-4" />
               <span className="absolute -top-1 -right-1 bg-[oklch(0.25_0.08_255)] text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">2</span>
             </Button>
@@ -51,7 +52,7 @@ export default function CustomerPortal() {
 
       <div className="flex">
         {/* Sidebar */}
-        <nav className="w-64 bg-white border-r-2 border-[oklch(0.7_0.02_220)] min-h-screen">
+  <nav className="w-64 bg-white border-r-2 border-brand-muted-soft min-h-screen">
           <div className="p-4">
             <div className="space-y-2">
               {[
@@ -66,8 +67,8 @@ export default function CustomerPortal() {
                   onClick={() => setActiveTab(id)}
                   className={`w-full flex items-center px-3 py-2 text-sm font-medium rounded-md transition-colors ${
                     activeTab === id 
-                      ? 'bg-[oklch(0.25_0.08_255)] text-white' 
-                      : 'text-gray-700 hover:bg-[oklch(0.85_0.01_220)]'
+                      ? 'bg-brand text-white' 
+                      : 'text-gray-700 hover:bg-brand-muted-soft'
                   }`}
                 >
                   <Icon className="mr-3 h-4 w-4" />
