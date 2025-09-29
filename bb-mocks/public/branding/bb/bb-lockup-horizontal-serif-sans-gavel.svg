@@ -1,0 +1,29 @@
+<svg width="560" height="160" viewBox="0 0 560 160" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Barrister Booster — horizontal lockup with gavel B">
+  <title>Barrister Booster — horizontal lockup (serif+sans with gavel B)</title>
+  <defs>
+    <style>
+      .st{fill:none;stroke:#111111;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
+      .fg{fill:#111111}
+      .serif{fill:#111111;font:700 36px "EB Garamond","Times New Roman",Georgia,serif}
+      .sans{fill:#111111;font:700 36px Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+      @media (prefers-color-scheme: dark) {
+        .st{stroke:#ffffff}
+        .fg{fill:#ffffff}
+        .serif{fill:#ffffff}
+        .sans{fill:#ffffff}
+      }
+    </style>
+  </defs>
+  <g transform="translate(8,20)">
+    <g transform="scale(1.1)">
+      <path class="st" d="M28 16 L28 80"/>
+      <path class="st" d="M28 22 C66 22 66 44 28 44"/>
+      <path class="st" d="M28 52 C66 52 66 74 28 74"/>
+      <rect class="fg" x="18" y="41" width="44" height="4" rx="2"/>
+      <rect class="fg" x="58" y="36" width="22" height="14" rx="3"/>
+      <rect class="fg" x="82" y="36" width="6" height="14" rx="2"/>
+    </g>
+    <text class="serif" x="140" y="60">Barrister</text>
+    <text class="sans"  x="310" y="60">Booster</text>
+  </g>
+</svg>
