@@ -25,23 +25,24 @@ export default function AdminPortal() {
   return (
     <div className="min-h-screen bg-gray-50">
       {/* Header */}
-      <header className="bg-white border-b border-gray-200">
+      <header className="bg-[oklch(0.25_0.08_255)] border-b border-[oklch(0.18_0.1_255)]">
         <div className="px-6 py-4 flex items-center justify-between">
           <div className="flex items-center space-x-4">
-            <h1 className="text-2xl font-bold text-blue-600">Barrister Booster</h1>
-            <Badge variant="secondary">Admin Dashboard</Badge>
+            <img src="/bb_logo.png" alt="Barrister Booster" className="h-8 w-auto" />
+            <h1 className="text-2xl font-bold text-white">Barrister Booster</h1>
+            <Badge variant="secondary" className="bg-[oklch(0.7_0.02_220)] text-[oklch(0.25_0.08_255)]">Admin Dashboard</Badge>
           </div>
           <div className="flex items-center space-x-4">
-            <Button variant="ghost" size="icon">
+            <Button variant="ghost" size="icon" className="text-white hover:bg-[oklch(0.35_0.06_255)]">
               <Search className="h-4 w-4" />
             </Button>
-            <Button variant="ghost" size="icon" className="relative">
+            <Button variant="ghost" size="icon" className="relative text-white hover:bg-[oklch(0.35_0.06_255)]">
               <Bell className="h-4 w-4" />
               <span className="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">3</span>
             </Button>
             <Avatar>
               <AvatarImage src="/admin-avatar.jpg" />
-              <AvatarFallback>AD</AvatarFallback>
+              <AvatarFallback className="bg-[oklch(0.7_0.02_220)] text-[oklch(0.25_0.08_255)]">AD</AvatarFallback>
             </Avatar>
           </div>
         </div>
@@ -49,7 +50,7 @@ export default function AdminPortal() {
 
       <div className="flex">
         {/* Sidebar */}
-        <nav className="w-64 bg-white border-r border-gray-200 min-h-screen">
+        <nav className="w-64 bg-white border-r-2 border-[oklch(0.7_0.02_220)] min-h-screen">
           <div className="p-4">
             <div className="space-y-2">
               {[
@@ -64,8 +65,8 @@ export default function AdminPortal() {
                   onClick={() => setActiveTab(id)}
                   className={`w-full flex items-center px-3 py-2 text-sm font-medium rounded-md transition-colors ${
                     activeTab === id 
-                      ? 'bg-blue-100 text-blue-700' 
-                      : 'text-gray-700 hover:bg-gray-100'
+                      ? 'bg-[oklch(0.25_0.08_255)] text-white' 
+                      : 'text-gray-700 hover:bg-[oklch(0.85_0.01_220)]'
                   }`}
                 >
                   <Icon className="mr-3 h-4 w-4" />

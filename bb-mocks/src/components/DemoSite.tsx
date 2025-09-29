@@ -23,29 +23,30 @@ export default function DemoSite() {
   return (
     <div className="min-h-screen bg-white">
       {/* Header */}
-      <header className="bg-white shadow-sm">
+      <header className="bg-white shadow-sm border-b-2 border-[oklch(0.25_0.08_255)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center py-6">
-            <div className="flex items-center">
-              <h1 className="text-3xl font-bold text-blue-600">Barrister Booster</h1>
-              <Badge className="ml-3" variant="secondary">barristerbooster.com</Badge>
+            <div className="flex items-center space-x-3">
+              <img src="/bb_logo.png" alt="Barrister Booster" className="h-10 w-auto" />
+              <h1 className="text-3xl font-bold text-[oklch(0.25_0.08_255)]">Barrister Booster</h1>
+              <Badge className="ml-3 bg-[oklch(0.7_0.02_220)] text-[oklch(0.25_0.08_255)]" variant="secondary">barristerbooster.com</Badge>
             </div>
             <nav className="hidden md:flex space-x-8">
-              <a href="#features" className="text-gray-700 hover:text-blue-600">Features</a>
-              <a href="#demo" className="text-gray-700 hover:text-blue-600">Demo</a>
-              <a href="#pricing" className="text-gray-700 hover:text-blue-600">Pricing</a>
-              <a href="#contact" className="text-gray-700 hover:text-blue-600">Contact</a>
+              <a href="#features" className="text-gray-700 hover:text-[oklch(0.25_0.08_255)] font-medium transition-colors">Features</a>
+              <a href="#demo" className="text-gray-700 hover:text-[oklch(0.25_0.08_255)] font-medium transition-colors">Demo</a>
+              <a href="#pricing" className="text-gray-700 hover:text-[oklch(0.25_0.08_255)] font-medium transition-colors">Pricing</a>
+              <a href="#contact" className="text-gray-700 hover:text-[oklch(0.25_0.08_255)] font-medium transition-colors">Contact</a>
             </nav>
             <div className="flex space-x-4">
-              <Button variant="outline">Login</Button>
-              <Button>Start Free Trial</Button>
+              <Button variant="outline" className="border-[oklch(0.25_0.08_255)] text-[oklch(0.25_0.08_255)] hover:bg-[oklch(0.25_0.08_255)] hover:text-white">Login</Button>
+              <Button className="bg-[oklch(0.25_0.08_255)] hover:bg-[oklch(0.18_0.1_255)] text-white">Start Free Trial</Button>
             </div>
           </div>
         </div>
       </header>
 
       {/* Hero Section */}
-      <section className="bg-gradient-to-r from-blue-600 to-blue-800 text-white py-20">
+      <section className="bg-gradient-to-r from-[oklch(0.25_0.08_255)] to-[oklch(0.18_0.1_255)] text-white py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center">
             <h1 className="text-4xl tracking-tight font-extrabold sm:text-5xl md:text-6xl">
