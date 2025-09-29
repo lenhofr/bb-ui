@@ -1,6 +1,7 @@
 "use client"
 
 import Logo from "@/components/Logo"
+import Link from "next/link"
 
 export default function PreviewPage() {
   const swatches = [
@@ -12,18 +13,18 @@ export default function PreviewPage() {
   ]
 
   const card = (title: string, children: React.ReactNode) => (
-    <div className="rounded-xl border border-[oklch(0.85_0.01_220)] bg-white p-6 shadow-sm">
-      <h3 className="text-lg font-semibold mb-4 text-[oklch(0.25_0.08_255)]">{title}</h3>
+    <div className="rounded-xl border border-brand-muted-soft bg-white p-6 shadow-sm">
+      <h3 className="text-lg font-semibold mb-4 text-brand">{title}</h3>
       {children}
     </div>
   )
 
   return (
-    <div className="min-h-screen bg-[oklch(0.97_0.01_220)] py-10">
+  <div className="min-h-screen bg-brand-muted-soft/40 py-10">
       <div className="max-w-6xl mx-auto px-4 space-y-10">
         <header className="flex items-center justify-between">
-          <h1 className="text-2xl font-bold text-[oklch(0.18_0.1_255)]">Barrister Booster • Brand Preview</h1>
-          <a href="/" className="text-sm text-[oklch(0.25_0.08_255)] hover:underline">← Back</a>
+          <h1 className="text-2xl font-bold text-brand-strong">Barrister Booster • Brand Preview</h1>
+          <Link href="/" className="text-sm text-brand hover:underline">← Back</Link>
         </header>
 
         <section className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -79,9 +80,9 @@ export default function PreviewPage() {
           {card(
             "Usage Examples",
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <button className="h-10 rounded-md bg-[oklch(0.25_0.08_255)] text-white hover:bg-[oklch(0.18_0.1_255)]">Primary Button</button>
-              <button className="h-10 rounded-md border border-[oklch(0.25_0.08_255)] text-[oklch(0.25_0.08_255)] hover:bg-[oklch(0.85_0.01_220)]">Outline Button</button>
-              <div className="h-10 rounded-md bg-white border border-[oklch(0.85_0.01_220)] flex items-center px-3 text-sm">
+              <button className="h-10 rounded-md bg-brand text-white hover:bg-brand-strong">Primary Button</button>
+              <button className="h-10 rounded-md border border-brand text-brand hover:bg-brand-muted-soft">Outline Button</button>
+              <div className="h-10 rounded-md bg-white border border-brand-muted-soft flex items-center px-3 text-sm">
                 <span className="text-gray-500">Input placeholder…</span>
               </div>
             </div>

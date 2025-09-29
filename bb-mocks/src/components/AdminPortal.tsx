@@ -42,8 +42,9 @@ export default function AdminPortal() {
               <span className="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">3</span>
             </Button>
             <Avatar>
-              <AvatarImage src="/admin-avatar.jpg" />
-              <AvatarFallback className="bg-[oklch(0.7_0.02_220)] text-[oklch(0.25_0.08_255)]">AD</AvatarFallback>
+              {/* Placeholder avatar; replace with a real image if available */}
+              <AvatarImage src="/admin-avatar.jpg" className="hidden" />
+              <AvatarFallback className="bg-brand-muted text-brand">AD</AvatarFallback>
             </Avatar>
           </div>
         </div>

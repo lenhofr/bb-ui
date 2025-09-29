@@ -23,11 +23,11 @@ export function Logo({
   objectPosition = "53% 50%",
 }: LogoProps) {
   const wrapper = clsx(
-    "overflow-hidden inline-flex items-center justify-center bg-[oklch(0.18_0.1_255)]",
     shape === "circle" && "rounded-full",
     shape === "squircle" && "rounded-[28%]",
     shape === "rounded" && "rounded-xl",
-    ring && "ring-1 ring-[oklch(0.7_0.02_220)]/40",
+    "overflow-hidden inline-flex items-center justify-center bg-brand-strong",
+    ring && "ring-1 ring-brand/40",
     shadow && "shadow-sm"
   )
 

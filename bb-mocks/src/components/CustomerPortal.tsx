@@ -41,10 +41,10 @@ export default function CustomerPortal() {
             </Button>
             <Button variant="ghost" size="icon" className="relative text-brand hover:bg-brand-muted-soft">
               <Bell className="h-4 w-4" />
-              <span className="absolute -top-1 -right-1 bg-[oklch(0.25_0.08_255)] text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">2</span>
+              <span className="absolute -top-1 -right-1 bg-brand text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">2</span>
             </Button>
             <Avatar>
-              <AvatarFallback className="bg-[oklch(0.25_0.08_255)] text-white">JA</AvatarFallback>
+              <AvatarFallback className="bg-brand text-white">JA</AvatarFallback>
             </Avatar>
           </div>
         </div>

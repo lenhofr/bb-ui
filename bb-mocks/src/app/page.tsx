@@ -31,16 +31,16 @@ export default function Home() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[oklch(0.95_0.01_220)] to-white p-8">
+  <div className="min-h-screen bg-gradient-to-br from-brand-muted-soft to-white p-8">
       <div className="max-w-6xl mx-auto">
         <div className="text-center mb-12">
           <div className="flex items-center justify-center space-x-4 mb-6">
             <Logo size={56} shape="rounded" />
             <div>
-              <h1 className="text-4xl font-bold text-[oklch(0.25_0.08_255)] mb-2">
+              <h1 className="text-4xl font-bold text-brand mb-2">
                 Barrister Booster
               </h1>
-              <p className="text-lg text-[oklch(0.7_0.02_220)]">
+              <p className="text-lg text-brand-muted-strong">
                 Law Firm Content Platform
               </p>
             </div>
@@ -51,9 +51,9 @@ export default function Home() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          <Card className="cursor-pointer hover:shadow-lg transition-shadow border-l-4 border-l-[oklch(0.25_0.08_255)]">
+          <Card className="cursor-pointer hover:shadow-lg transition-shadow border-l-4 border-l-brand">
             <CardHeader className="text-center">
-              <div className="w-16 h-16 bg-[oklch(0.25_0.08_255)] rounded-full flex items-center justify-center mx-auto mb-4">
+              <div className="w-16 h-16 bg-brand rounded-full flex items-center justify-center mx-auto mb-4">
                 <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
                 </svg>
@@ -72,16 +72,16 @@ export default function Home() {
               </ul>
               <Button 
                 onClick={() => setActiveView('admin')}
-                className="w-full bg-[oklch(0.25_0.08_255)] hover:bg-[oklch(0.18_0.1_255)] text-white"
+                className="w-full bg-brand hover:bg-brand-strong text-white"
               >
                 View Admin Portal
               </Button>
             </CardContent>
           </Card>
 
-          <Card className="cursor-pointer hover:shadow-lg transition-shadow border-l-4 border-l-[oklch(0.7_0.02_220)]">
+          <Card className="cursor-pointer hover:shadow-lg transition-shadow border-l-4 border-l-brand-muted-strong">
             <CardHeader className="text-center">
-              <div className="w-16 h-16 bg-[oklch(0.7_0.02_220)] rounded-full flex items-center justify-center mx-auto mb-4">
+              <div className="w-16 h-16 bg-brand-muted-strong rounded-full flex items-center justify-center mx-auto mb-4">
                 <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
                 </svg>
@@ -100,16 +100,16 @@ export default function Home() {
               </ul>
               <Button 
                 onClick={() => setActiveView('customer')}
-                className="w-full bg-[oklch(0.7_0.02_220)] hover:bg-[oklch(0.6_0.03_220)] text-white"
+                className="w-full bg-brand-muted-strong hover:bg-brand text-white"
               >
                 View Customer Portal
               </Button>
             </CardContent>
           </Card>
 
-          <Card className="cursor-pointer hover:shadow-lg transition-shadow border-l-4 border-l-[oklch(0.35_0.06_255)]">
+          <Card className="cursor-pointer hover:shadow-lg transition-shadow border-l-4 border-l-brand-strong">
             <CardHeader className="text-center">
-              <div className="w-16 h-16 bg-[oklch(0.35_0.06_255)] rounded-full flex items-center justify-center mx-auto mb-4">
+              <div className="w-16 h-16 bg-brand-strong rounded-full flex items-center justify-center mx-auto mb-4">
                 <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9v-9m0-9v9" />
                 </svg>
@@ -128,7 +128,7 @@ export default function Home() {
               </ul>
               <Button 
                 onClick={() => setActiveView('demo')}
-                className="w-full bg-[oklch(0.35_0.06_255)] hover:bg-[oklch(0.25_0.08_255)] text-white"
+                className="w-full bg-brand-strong hover:bg-brand text-white"
               >
                 View Demo Site
               </Button>
