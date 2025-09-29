@@ -149,4 +149,10 @@
   body {
     @apply bg-background text-foreground;
   }
+  a {
+    @apply text-brand underline-offset-4 hover:underline;
+  }
+  a:visited {
+    color: var(--color-brand-muted-strong);
+  }
 }
