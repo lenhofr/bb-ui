@@ -5,6 +5,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
+import Logo from '@/components/Logo'
 import { 
   BarChart3, 
   Users, 
@@ -25,24 +26,25 @@ export default function AdminPortal() {
   return (
     <div className="min-h-screen bg-gray-50">
       {/* Header */}
-      <header className="bg-[oklch(0.25_0.08_255)] border-b border-[oklch(0.18_0.1_255)]">
+  <header className="bg-brand border-b border-brand-strong">
         <div className="px-6 py-4 flex items-center justify-between">
           <div className="flex items-center space-x-4">
-            <img src="/bb_logo.png" alt="Barrister Booster" className="h-8 w-auto" />
+            <Logo size={32} shape="rounded" />
             <h1 className="text-2xl font-bold text-white">Barrister Booster</h1>
-            <Badge variant="secondary" className="bg-[oklch(0.7_0.02_220)] text-[oklch(0.25_0.08_255)]">Admin Dashboard</Badge>
+            <Badge variant="secondary" className="bg-brand-muted text-brand">Admin Dashboard</Badge>
           </div>
           <div className="flex items-center space-x-4">
-            <Button variant="ghost" size="icon" className="text-white hover:bg-[oklch(0.35_0.06_255)]">
+            <Button variant="ghost" size="icon" className="text-white hover:bg-brand-soft">
               <Search className="h-4 w-4" />
             </Button>
-            <Button variant="ghost" size="icon" className="relative text-white hover:bg-[oklch(0.35_0.06_255)]">
+            <Button variant="ghost" size="icon" className="relative text-white hover:bg-brand-soft">
               <Bell className="h-4 w-4" />
               <span className="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">3</span>
             </Button>
             <Avatar>
-              <AvatarImage src="/admin-avatar.jpg" />
-              <AvatarFallback className="bg-[oklch(0.7_0.02_220)] text-[oklch(0.25_0.08_255)]">AD</AvatarFallback>
+              {/* Placeholder avatar; replace with a real image if available */}
+              <AvatarImage src="/admin-avatar.jpg" className="hidden" />
+              <AvatarFallback className="bg-brand-muted text-brand">AD</AvatarFallback>
             </Avatar>
           </div>
         </div>
@@ -50,7 +52,7 @@ export default function AdminPortal() {
 
       <div className="flex">
         {/* Sidebar */}
-        <nav className="w-64 bg-white border-r-2 border-[oklch(0.7_0.02_220)] min-h-screen">
+  <nav className="w-64 bg-white border-r-2 border-brand-muted-soft min-h-screen">
           <div className="p-4">
             <div className="space-y-2">
               {[
@@ -65,8 +67,8 @@ export default function AdminPortal() {
                   onClick={() => setActiveTab(id)}
                   className={`w-full flex items-center px-3 py-2 text-sm font-medium rounded-md transition-colors ${
                     activeTab === id 
-                      ? 'bg-[oklch(0.25_0.08_255)] text-white' 
-                      : 'text-gray-700 hover:bg-[oklch(0.85_0.01_220)]'
+                      ? 'bg-brand text-white' 
+                      : 'text-gray-700 hover:bg-brand-muted-soft'
                   }`}
                 >
                   <Icon className="mr-3 h-4 w-4" />
