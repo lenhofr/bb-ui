@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Barrister Booster — Logo Preview</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root { --bg: #fff; --fg: #111; --grid: #e9e9e9; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #111; --fg: #f7f7f5; --grid: #2a2a2a; }
+    }
+    body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Inter, Arial, sans-serif; background: var(--bg); color: var(--fg); }
+    header { padding: 24px; border-bottom: 1px solid var(--grid); }
+    .grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); padding: 24px; }
+    .card { border: 1px solid var(--grid); border-radius: 12px; padding: 16px; background: #fff; color: #111; }
+    .card.dark { background: #111; color: #fff; }
+    .title { font-size: 14px; opacity: .85; margin-top: 12px; }
+    .box { display: grid; place-items: center; height: 160px; }
+    img, svg { width: 96px; height: 96px; }
+    small { display:block; opacity: .6; margin-top: 4px;}
+  </style>
+</head>
+<body>
+  <header>
+    <h1 style="margin:0">Barrister Booster — Logo Explorations</h1>
+    <p style="margin:.25rem 0 0 .125rem">Light and dark tiles to evaluate contrast and legibility.</p>
+  </header>
+  <section class="grid">
+    <div class="card"><div class="box"><img src="./bb-mark-standalone.svg" alt="bb monogram standalone"/></div><div class="title">Mark — standalone</div></div>
+    <div class="card dark"><div class="box"><img src="./bb-mark-standalone.svg" alt="bb monogram standalone"/></div><div class="title">Mark — standalone (dark)</div></div>
+
+    <div class="card"><div class="box"><img src="./bb-mark-mirrored.svg" alt="bb mirrored monogram"/></div><div class="title">Mark — mirrored</div></div>
+    <div class="card dark"><div class="box"><img src="./bb-mark-mirrored.svg" alt="bb mirrored monogram"/></div><div class="title">Mark — mirrored (dark)</div></div>
+
+    <div class="card"><div class="box"><img src="./bb-mark-circle.svg" alt="bb in circle"/></div><div class="title">Circle container</div></div>
+    <div class="card dark"><div class="box"><img src="./bb-mark-circle.svg" alt="bb in circle"/></div><div class="title">Circle container (dark)</div></div>
+
+    <div class="card"><div class="box"><img src="./bb-mark-squircle.svg" alt="bb in squircle"/></div><div class="title">Squircle container</div></div>
+    <div class="card dark"><div class="box"><img src="./bb-mark-squircle.svg" alt="bb in squircle"/></div><div class="title">Squircle container (dark)</div></div>
+
+    <div class="card"><div class="box"><img src="./bb-mark-pill.svg" alt="bb in pill"/></div><div class="title">Pill container</div></div>
+    <div class="card dark"><div class="box"><img src="./bb-mark-pill.svg" alt="bb in pill"/></div><div class="title">Pill container (dark)</div></div>
+
+    <div class="card"><div class="box"><img src="./bb-mark-shield.svg" alt="bb in shield"/></div><div class="title">Shield container</div></div>
+    <div class="card dark"><div class="box"><img src="./bb-mark-shield.svg" alt="bb in shield"/></div><div class="title">Shield container (dark)</div></div>
+
+    <div class="card"><div class="box"><img src="./bb-lockup-horizontal.svg" alt="horizontal lockup"/></div><div class="title">Horizontal lockup (sans)</div></div>
+    <div class="card dark"><div class="box"><img src="./bb-lockup-horizontal.svg" alt="horizontal lockup"/></div><div class="title">Horizontal lockup (sans, dark)</div></div>
+
+    <div class="card"><div class="box"><img src="./bb-lockup-stacked.svg" alt="stacked lockup"/></div><div class="title">Stacked lockup (sans)</div></div>
+    <div class="card dark"><div class="box"><img src="./bb-lockup-stacked.svg" alt="stacked lockup"/></div><div class="title">Stacked lockup (sans, dark)</div></div>
+
+    <div class="card"><div class="box"><img src="./bb-lockup-horizontal-serif-sans.svg" alt="horizontal serif+sans"/></div><div class="title">Horizontal lockup (serif+sans)</div></div>
+    <div class="card dark"><div class="box"><img src="./bb-lockup-horizontal-serif-sans.svg" alt="horizontal serif+sans"/></div><div class="title">Horizontal lockup (serif+sans, dark)</div></div>
+
+    <div class="card"><div class="box"><img src="./bb-lockup-stacked-serif-sans.svg" alt="stacked serif+sans"/></div><div class="title">Stacked lockup (serif+sans)</div></div>
+    <div class="card dark"><div class="box"><img src="./bb-lockup-stacked-serif-sans.svg" alt="stacked serif+sans"/></div><div class="title">Stacked lockup (serif+sans, dark)</div></div>
+
+    <div class="card"><div class="box"><img src="./bb-mark-1c-light.svg" alt="1c light"/></div><div class="title">1-color (for light bg)</div><small>Use on white/light</small></div>
+    <div class="card dark"><div class="box"><img src="./bb-mark-1c-dark.svg" alt="1c dark"/></div><div class="title">1-color (for dark bg)</div><small>Use on black/dark</small></div>
+
+    <div class="card"><div class="box"><img src="./favicon-bb.svg" alt="favicon"/></div><div class="title">Favicon</div><small>32x32 scalable</small></div>
+    <div class="card dark"><div class="box"><img src="./favicon-bb.svg" alt="favicon"/></div><div class="title">Favicon (dark)</div></div>
+  </section>
+</body>
+</html>

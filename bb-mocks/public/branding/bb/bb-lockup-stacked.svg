@@ -1,0 +1,21 @@
+<svg width="240" height="272" viewBox="0 0 240 272" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Barrister Booster stacked lockup">
+  <title>Barrister Booster — stacked lockup</title>
+  <defs>
+    <style>
+      .fg{stroke:#111111;stroke-width:10;stroke-linecap:round;fill:none}
+      .type{fill:#111111;font:700 28px system-ui,-apple-system,'Segoe UI',Roboto,Inter,Arial,sans-serif;text-anchor:middle}
+      @media (prefers-color-scheme: dark) {
+        .fg{stroke:#ffffff}
+        .type{fill:#ffffff}
+      }
+    </style>
+  </defs>
+  <g transform="translate(24,16)">
+    <line class="fg" x1="40" y1="20" x2="40" y2="92"/>
+    <circle class="fg" cx="60" cy="56" r="20"/>
+    <line class="fg" x1="120" y1="20" x2="120" y2="92"/>
+    <circle class="fg" cx="140" cy="56" r="20"/>
+    <text class="type" x="100" y="160">Barrister</text>
+    <text class="type" x="100" y="196">Booster</text>
+  </g>
+</svg>
