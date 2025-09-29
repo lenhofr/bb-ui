@@ -14,10 +14,18 @@ A curated set of enhancements to strengthen the Barrister Booster brand across t
 
 ## 1) Core Identity
 
-- [x] Replace favicon with `bb_logo.png` (currently used for icon/shortcut/apple; export dedicated sizes next)
+- [x] Replace favicon with `bb_logo.png` (wired in metadata; generated dedicated sizes)
 - [x] Add `<meta name="theme-color" content="#1e3a5f">` for mobile PWA chrome (via Next.js viewport export)
 - [x] Ensure logo placement: app home, Admin, Customer, Demo headers (centralized `Logo` component, rounded variant)
 - [ ] Create monochrome/knockout variants (white on navy, navy on white)
+
+Favicon assets:
+- Generated and placed in `bb-mocks/public/`:
+   - `favicon-16x16.png`, `favicon-32x32.png`, `favicon-48x48.png`, `favicon-180x180.png`, `favicon-192x192.png`, `favicon-512x512.png`, and `favicon.ico`
+- Metadata wiring in `bb-mocks/src/app/layout.tsx` includes appropriate rel/sizes for common platforms.
+
+Regenerate favicons (after updating `/public/bb_logo.png`):
+- From `bb-mocks/` run: `npm run favicons`
 
 ### Color Tokens (OKLCH)
 - Primary Navy: `oklch(0.25 0.08 255)`
@@ -123,4 +131,5 @@ A curated set of enhancements to strengthen the Barrister Booster brand across t
 - Brand tokens defined in: `bb-mocks/src/app/globals.css`
 - Logo component: `bb-mocks/src/components/Logo.tsx`
 - Pages to verify: `/` (menu), Admin, Customer, Demo, `/preview`
+- Favicon generator script: `bb-mocks/scripts/gen-favicons.mjs` (run with `npm run favicons`)
 
