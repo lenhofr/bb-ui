@@ -4,7 +4,9 @@
   "private": true,
   "scripts": {
     "dev": "next dev --turbopack",
-    "build": "next build --turbopack",
+    "build": "next build",
+    "export": "next export",
+    "build:static": "npm run build && npm run export",
     "start": "next start",
     "lint": "eslint",
     "favicons": "node ./scripts/gen-favicons.mjs"
