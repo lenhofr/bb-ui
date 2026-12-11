@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next"
 import { Geist, Geist_Mono } from "next/font/google"
 import "./globals.css"
+import { OG_DEFAULTS, SITE_DESCRIPTION, SITE_URL } from "@/lib/site"
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -13,8 +14,17 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Barrister Booster",
-  description: "AI-powered legal content platform for law firms.",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "AI Search Visibility for Law Firms | Barrister Booster",
+    template: "%s | Barrister Booster",
+  },
+  description: SITE_DESCRIPTION,
+  openGraph: OG_DEFAULTS,
+  twitter: {
+    card: "summary_large_image",
+    images: ["/og-image.png"],
+  },
   icons: {
     icon: [
       { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },

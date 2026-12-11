@@ -1,5 +1,11 @@
 import Logo from "@/components/Logo"
 import Link from "next/link"
+import type { Metadata } from "next"
+
+export const metadata: Metadata = {
+  title: "Brand preview",
+  robots: { index: false, follow: false },
+}
 
 export default function PreviewPage() {
   const swatches = [
@@ -22,7 +28,7 @@ export default function PreviewPage() {
       <div className="max-w-6xl mx-auto px-4 space-y-10">
         <header className="flex items-center justify-between">
           <h1 className="text-2xl font-bold text-brand-strong">Barrister Booster • Brand Preview</h1>
-          <Link href="/" className="text-sm text-brand hover:underline">← Back</Link>
+          <Link href="/mocks/" className="text-sm text-brand hover:underline">← Back to mockups</Link>
         </header>
 
         <section className="grid grid-cols-1 md:grid-cols-2 gap-6">
