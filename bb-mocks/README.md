@@ -1,149 +1,66 @@
-# Law Firm Content Platform - UI Mockups
+# barristerbooster.com
 
-A Next.js application showcasing interactive UI mockups for the three main components of the Law Firm Content Platform.
-
-## 🚀 Quick Start
+The Barrister Booster marketing site, the free AI visibility audit page, and the
+portal mockups. Next.js 15 (App Router), static export, Tailwind v4, shadcn/ui.
 
 ```bash
 npm install
-npm run dev
-```
-
-Open [http://localhost:3000](http://localhost:3000) in your browser to view the mockups.
-
-## 📋 What's Included
-
-This project contains interactive mockups for:
-
-### 1. **Admin Portal**
-- **Purpose**: Internal operations dashboard for platform administrators
-- **Features**: Client management, content oversight, analytics, billing
-- **Users**: Platform admins, content managers, customer success team
-
-### 2. **Customer Portal** 
-- **Purpose**: Law firm client interface for content management
-- **Features**: Content review/approval, publishing calendar, performance analytics
-- **Users**: Law firm partners, associates, marketing coordinators
-
-### 3. **Demo/Marketing Site**
-- **Purpose**: Public-facing website for lead generation and showcasing benefits  
-- **Features**: Before/after comparisons, feature highlights, success stories, ROI calculator
-- **Users**: Prospective law firm clients
-
-## 🎨 Technology Stack
-
-- **Framework**: Next.js 15 with TypeScript
-- **Styling**: Tailwind CSS v4
-- **Components**: shadcn/ui component library
-- **Icons**: Lucide React
-- **Build Tool**: Turbopack (experimental)
-
-## 🧭 Navigation
-
-The application starts with a main menu where you can:
-
-1. Click any of the three component cards to view the respective mockup
-2. Use the "Back to Menu" button (top-right) to return to the main selection screen
-3. Navigate between different sections within each mockup using the sidebar navigation
-
-## 📁 Project Structure
-
-```
-src/
-├── app/
-│   ├── globals.css          # Global styles with Tailwind CSS
-│   ├── layout.tsx          # Root layout component
-│   └── page.tsx            # Main navigation page
-├── components/
-│   ├── ui/                 # shadcn/ui components
-│   │   ├── button.tsx
-│   │   ├── card.tsx
-│   │   ├── badge.tsx
-│   │   └── ...
-│   ├── AdminPortal.tsx     # Admin dashboard mockup
-│   ├── CustomerPortal.tsx  # Law firm client interface mockup
-│   └── DemoSite.tsx        # Marketing website mockup
-└── lib/
-    └── utils.ts            # Utility functions
-```
-
-## ✨ Key Features
-
-### Interactive Elements
-- **Tabbed Navigation**: Switch between different sections within each portal
-- **Dynamic Content**: Realistic data and metrics for demonstration
-- **Responsive Design**: Works on desktop and mobile devices
-- **Modern UI**: Clean, professional interface using shadcn/ui components
-
-### Sample Data Includes
-- Client management interfaces with mock law firms
-- Content review workflows with sample legal articles  
-- Performance metrics and analytics dashboards
-- Before/after website transformation examples
-
-## 🎯 Mockup Details
-
-### Admin Portal Sections
-- **Dashboard**: Key metrics, recent activity, system performance
-- **Client Management**: Active law firms, subscription status, traffic results
-- **Content Oversight**: Review queue, compliance status, content analytics
-
-### Customer Portal Sections  
-- **Dashboard**: Traffic metrics, recent content, publishing calendar
-- **Content Review**: Pending approvals, content preview, editing interface
-- **Analytics**: Performance tracking, top content, engagement metrics
-
-### Demo Site Sections
-- **Hero Section**: Value proposition and call-to-action
-- **Before/After Demo**: Interactive website transformation showcase
-- **Features**: Platform capabilities and benefits
-- **Success Stories**: Client testimonials and results
-- **ROI Calculator**: Lead generation tool mockup
-
-## 🛠 Development Commands
-
-```bash
-# Install dependencies
-npm install
-
-# Start development server
-npm run dev
-
-# Build for production
-npm run build
-
-# Start production server
-npm start
-
-# Run linting
+npm run dev      # http://localhost:3000
+npm run build    # static site in out/
 npm run lint
 ```
 
-## 📝 Notes
+## Routes
 
-- These are **static mockups** - no backend functionality is implemented
-- Data is hardcoded for demonstration purposes
-- Components are built with reusability and extensibility in mind
-- Follows Next.js 15 App Router conventions
-- Uses TypeScript for type safety and better development experience
+| Route | What it is | Source |
+| --- | --- | --- |
+| `/` | Marketing homepage (server-rendered) | `src/app/(site)/page.tsx` |
+| `/audit/` | Free AI visibility audit | `src/app/(site)/audit/page.tsx`, `src/components/audit/` |
+| `/mocks/` | Index of the portal mockups (noindex) | `src/app/mocks/` |
+| `/mocks/admin/`, `/mocks/customer/` | Admin and customer portal mockups, sample data | `src/components/AdminPortal.tsx`, `CustomerPortal.tsx` |
+| `/preview/` | Brand preview: logo, palette, buttons (noindex) | `src/app/preview/page.tsx` |
+| `/robots.txt`, `/sitemap.xml` | Generated at build time | `src/app/robots.ts`, `src/app/sitemap.ts` |
 
-## 🔗 Related Documentation
+## Marketing site
 
-See the `docs/` directory in the parent repository for:
-- Complete system architecture documentation
-- Individual component specifications
-- Infrastructure and deployment guides
-- Development roadmap and planning
+**The copy is a draft for Rob and Jesse to edit.** It describes what lawloop
+does or is planned to do. There are no customers, testimonials, statistics or
+prices, on purpose: Barrister Booster has no customers yet, and the page
+shouldn't claim any. Don't add proof until it's real.
 
-## 🎨 Design System
+Where to change things:
 
-The mockups use a consistent design system with:
-- **Colors**: Blue primary (#2563eb), gray neutrals, green success, red error
-- **Typography**: System font stack with clear hierarchy
-- **Spacing**: Tailwind CSS spacing scale (4px base unit)
-- **Components**: shadcn/ui for consistency and accessibility
-- **Icons**: Lucide React for a cohesive icon set
+- Site-wide facts (contact email, "last updated" date, `sameAs` profiles,
+  description): `src/lib/site.ts`. The contact address is a labelled
+  placeholder until `PLACEHOLDER_CONTACT` is set to `false`.
+- Homepage copy and FAQ: `src/app/(site)/page.tsx`. The FAQ feeds both the
+  visible section and the FAQPage JSON-LD, so edit it once.
+- Bump `LAST_UPDATED` in `src/lib/site.ts` whenever the homepage changes.
+- Social preview image: `public/og-image.png`, from `npm run og-image`.
 
----
+The site has to pass the checks it sells (lawloop's `internal/audit`), so keep:
 
-**Note**: This is a mockup application for visualization and planning purposes. The actual Law Firm Content Platform will be built as separate microservices following the architecture documented in the `docs/` directory.
+- page text in server components, so it is in `out/**/index.html` without
+  JavaScript;
+- one H1 per page, a 40–60 word answer-first paragraph right after it, and
+  subheadings phrased as questions;
+- the title at 30–65 characters and the meta description at 70–160;
+- a visible "Last updated" date.
+
+A few of lawloop's regexes are literal: "written by" or "reviewed by" anywhere
+in the text counts as an author byline, and "45%," doesn't count as a concrete
+fact but "45 percent" does.
+
+## Audit page
+
+The audit backend (a Lambda around lawloop's audit) doesn't exist yet. Set
+`NEXT_PUBLIC_AUDIT_API` at build time to turn the form on; without it the page
+shows a labelled example report for a fictional firm. The API contract is in
+[`docs/audit-api.md`](docs/audit-api.md).
+
+## Deployment
+
+Pushing to `main` or `Phase1UI` deploys `out/` to preview.barristerbooster.com
+via `.github/workflows/deploy-gh-pages.yml`. Canonical URLs, the sitemap and
+Open Graph tags point at `https://barristerbooster.com` (`SITE_URL` in
+`src/lib/site.ts`), the domain this site is meant for.

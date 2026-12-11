@@ -8,7 +8,8 @@
     "build:static": "next build",
     "start": "next start",
     "lint": "eslint",
-    "favicons": "node ./scripts/gen-favicons.mjs"
+    "favicons": "node ./scripts/gen-favicons.mjs",
+    "og-image": "node ./scripts/gen-og.mjs"
   },
   "dependencies": {
     "@radix-ui/react-avatar": "^1.1.10",
