@@ -14,6 +14,21 @@ const MOCKS = [
     description: "What a law firm sees: the review queue, AI citation rate and the leads that pages bring in.",
   },
   {
+    href: "/mocks/original/admin/",
+    title: "Admin portal (original, 2025)",
+    description: "The first admin mockup: client management, content oversight and analytics.",
+  },
+  {
+    href: "/mocks/original/customer/",
+    title: "Customer portal (original, 2025)",
+    description: "The first customer mockup: content review, publishing calendar and analytics.",
+  },
+  {
+    href: "/mocks/original/demo-site/",
+    title: "Demo site (original, 2025)",
+    description: "The first marketing-site concept. Its testimonials, stats and prices are made up; the real homepage replaces it.",
+  },
+  {
     href: "/preview/",
     title: "Brand preview",
     description: "Logo variants, the colour palette and button styles.",
