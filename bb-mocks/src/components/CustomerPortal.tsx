@@ -1,297 +1,258 @@
 'use client'
 
+// MOCKUP with sample data. "Rivera & Cole" is the fictional firm from
+// lawloop's tests; every number and URL here is made up.
+
 import { useState } from 'react'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
-import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import Logo from '@/components/Logo'
-import { 
-  FileText, 
-  Settings, 
-  Bell, 
-  Search,
-  Calendar,
-  TrendingUp,
-  AlertCircle,
-  CheckCircle,
-  Clock,
-  Eye,
-  Edit
-} from 'lucide-react'
+import { cn } from '@/lib/utils'
+import { LayoutDashboard, ClipboardCheck, MessageSquareQuote, Users, ExternalLink, AlertTriangle } from 'lucide-react'
+
+const REVIEW_SCREEN = 'https://riveracole.review.barristerbooster.example'
+
+const QUEUE = [
+  { id: 118, page: '/dwi-defense/', change: 'New answer-first intro, title and meta description', flags: [], verify: 0, age: '1 day' },
+  { id: 121, page: '/dwi-defense/', change: 'FAQ section with 5 client questions, plus FAQPage markup', flags: ['Past result without disclaimer'], verify: 1, age: '1 day' },
+  { id: 124, page: '/alr-hearing/ (new page)', change: 'New page: "What is an ALR hearing in Texas?"', flags: [], verify: 3, age: '6 hours' },
+  { id: 125, page: '/criminal-defense/', change: '"Reviewed by" byline and LegalService JSON-LD', flags: [], verify: 0, age: '6 hours' },
+]
+
+const QUESTIONS = [
+  { q: 'What happens after a first DWI arrest in Austin, Texas?', cited: true, named: true, instead: '—' },
+  { q: 'How long do I have to request an ALR hearing in Texas?', cited: false, named: false, instead: 'texasdefense-blog.example' },
+  { q: 'Can I get my license back after a DWI in Travis County?', cited: true, named: false, instead: '—' },
+  { q: 'How much does a DWI lawyer cost in Austin?', cited: false, named: true, instead: 'lawyer-directory.example' },
+  { q: 'Is a first DWI a felony in Texas?', cited: false, named: false, instead: 'statute-summary.example' },
+]
+
+const CYCLES = [
+  { label: 'Oct 1 (start)', rate: 8 },
+  { label: 'Oct 15', rate: 8 },
+  { label: 'Nov 1', rate: 13 },
+  { label: 'Nov 15', rate: 17 },
+  { label: 'Dec 1', rate: 21 },
+]
+
+const LEADS = [
+  { page: '/dwi-defense/', before: 11, after: 17, result: 'More leads' },
+  { page: '/criminal-defense/', before: 6, after: 7, result: 'No clear change' },
+  { page: '/alr-hearing/', before: 0, after: 2, result: 'Too few leads' },
+  { page: '/expunction/', before: 3, after: null, result: 'Measuring until Jan 20' },
+]
+
+const TABS = [
+  { id: 'overview', label: 'Overview', icon: LayoutDashboard },
+  { id: 'review', label: 'Review queue', icon: ClipboardCheck },
+  { id: 'citations', label: 'AI citations', icon: MessageSquareQuote },
+  { id: 'leads', label: 'Leads', icon: Users },
+] as const
+
+type Tab = (typeof TABS)[number]['id']
+
+function Stat({ label, value, sub }: { label: string; value: string; sub: string }) {
+  return (
+    <Card className="gap-1 py-4">
+      <CardContent className="px-4">
+        <div className="text-sm text-gray-600">{label}</div>
+        <div className="text-3xl font-bold text-brand-strong">{value}</div>
+        <div className="text-xs text-gray-500">{sub}</div>
+      </CardContent>
+    </Card>
+  )
+}
 
 export default function CustomerPortal() {
-  const [activeTab, setActiveTab] = useState('dashboard')
+  const [tab, setTab] = useState<Tab>('overview')
 
   return (
     <div className="min-h-screen bg-gray-50">
-      {/* Header */}
-  <header className="bg-white border-b-2 border-brand shadow-sm">
-        <div className="px-6 py-4 flex items-center justify-between">
-          <div className="flex items-center space-x-4">
-            <h1 className="text-2xl font-bold text-brand">Johnson & Associates</h1>
-            <div className="flex items-center space-x-2">
-              <Badge variant="secondary" className="bg-brand-muted text-brand">Powered by</Badge>
-              <Logo size={24} shape="rounded" />
-            </div>
-          </div>
-          <div className="flex items-center space-x-4">
-            <Button variant="ghost" size="icon" className="text-brand hover:bg-brand-muted-soft">
-              <Search className="h-4 w-4" />
-            </Button>
-            <Button variant="ghost" size="icon" className="relative text-brand hover:bg-brand-muted-soft">
-              <Bell className="h-4 w-4" />
-              <span className="absolute -top-1 -right-1 bg-brand text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">2</span>
-            </Button>
-            <Avatar>
-              <AvatarFallback className="bg-brand text-white">JA</AvatarFallback>
-            </Avatar>
+      <header className="border-b-2 border-brand bg-white shadow-sm">
+        <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
+          <h1 className="text-xl font-bold text-brand sm:text-2xl">Rivera &amp; Cole, PLLC</h1>
+          <div className="flex items-center gap-2 text-sm text-gray-600">
+            Powered by <Logo size={24} shape="rounded" alt="Barrister Booster logo" />
           </div>
         </div>
       </header>
 
-      <div className="flex">
-        {/* Sidebar */}
-  <nav className="w-64 bg-white border-r-2 border-brand-muted-soft min-h-screen">
-          <div className="p-4">
-            <div className="space-y-2">
-              {[
-                { id: 'dashboard', label: 'Dashboard', icon: TrendingUp },
-                { id: 'content', label: 'Content Review', icon: FileText },
-                { id: 'calendar', label: 'Publishing Calendar', icon: Calendar },
-                { id: 'analytics', label: 'Performance Analytics', icon: TrendingUp },
-                { id: 'settings', label: 'Firm Settings', icon: Settings },
-              ].map(({ id, label, icon: Icon }) => (
-                <button
-                  key={id}
-                  onClick={() => setActiveTab(id)}
-                  className={`w-full flex items-center px-3 py-2 text-sm font-medium rounded-md transition-colors ${
-                    activeTab === id 
-                      ? 'bg-brand text-white' 
-                      : 'text-gray-700 hover:bg-brand-muted-soft'
-                  }`}
-                >
-                  <Icon className="mr-3 h-4 w-4" />
-                  {label}
-                </button>
-              ))}
-            </div>
+      <div className="flex flex-col md:flex-row">
+        <nav className="border-b-2 border-brand-muted-soft bg-white md:min-h-screen md:w-60 md:border-r-2 md:border-b-0">
+          <div className="flex gap-1 overflow-x-auto p-2 md:flex-col md:p-4">
+            {TABS.map(({ id, label, icon: Icon }) => (
+              <button
+                key={id}
+                onClick={() => setTab(id)}
+                className={cn(
+                  'flex shrink-0 items-center rounded-md px-3 py-2 text-sm font-medium transition-colors',
+                  tab === id ? 'bg-brand text-white' : 'text-gray-700 hover:bg-brand-muted-soft'
+                )}
+              >
+                <Icon className="mr-2 h-4 w-4" />
+                {label}
+                {id === 'review' && (
+                  <span className={cn('ml-2 rounded-full px-1.5 text-xs', tab === id ? 'bg-white text-brand' : 'bg-brand text-white')}>
+                    {QUEUE.length}
+                  </span>
+                )}
+              </button>
+            ))}
           </div>
         </nav>
 
-        {/* Main Content */}
-        <main className="flex-1 p-6">
-          {activeTab === 'dashboard' && (
-            <div className="space-y-6">
-              <div className="flex items-center justify-between">
-                <h2 className="text-3xl font-bold text-gray-900">Dashboard</h2>
-                <div className="flex space-x-2">
-                  <Button variant="outline">Request Content</Button>
-                  <Button>View Analytics</Button>
-                </div>
-              </div>
-
-              {/* Performance Metrics */}
-              <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-                <Card>
-                  <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                    <CardTitle className="text-sm font-medium">Website Traffic</CardTitle>
-                    <TrendingUp className="h-4 w-4 text-muted-foreground" />
-                  </CardHeader>
-                  <CardContent>
-                    <div className="text-2xl font-bold">+47%</div>
-                    <p className="text-xs text-muted-foreground">vs last month</p>
-                  </CardContent>
-                </Card>
-
-                <Card>
-                  <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                    <CardTitle className="text-sm font-medium">Blog Posts Published</CardTitle>
-                    <FileText className="h-4 w-4 text-muted-foreground" />
-                  </CardHeader>
-                  <CardContent>
-                    <div className="text-2xl font-bold">23</div>
-                    <p className="text-xs text-muted-foreground">This month</p>
-                  </CardContent>
-                </Card>
-
-                <Card>
-                  <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                    <CardTitle className="text-sm font-medium">Search Rankings</CardTitle>
-                    <TrendingUp className="h-4 w-4 text-muted-foreground" />
-                  </CardHeader>
-                  <CardContent>
-                    <div className="text-2xl font-bold">12</div>
-                    <p className="text-xs text-muted-foreground">Keywords in top 10</p>
-                  </CardContent>
-                </Card>
-
-                <Card>
-                  <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                    <CardTitle className="text-sm font-medium">Engagement Rate</CardTitle>
-                    <TrendingUp className="h-4 w-4 text-muted-foreground" />
-                  </CardHeader>
-                  <CardContent>
-                    <div className="text-2xl font-bold">8.3%</div>
-                    <p className="text-xs text-muted-foreground">Average time on page</p>
-                  </CardContent>
-                </Card>
-              </div>
-
-              {/* Recent Content & Notifications */}
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                <Card>
-                  <CardHeader>
-                    <CardTitle>Recent Content</CardTitle>
-                    <CardDescription>Latest blog posts and updates</CardDescription>
-                  </CardHeader>
-                  <CardContent>
-                    <div className="space-y-4">
-                      {[
-                        { title: 'Understanding Personal Injury Claims in Texas', status: 'Published', date: '2 days ago', icon: CheckCircle, color: 'text-green-500' },
-                        { title: 'Recent Changes to Medical Malpractice Law', status: 'Awaiting Review', date: '3 hours ago', icon: Clock, color: 'text-yellow-500' },
-                        { title: 'Your Rights After a Car Accident', status: 'Published', date: '1 week ago', icon: CheckCircle, color: 'text-green-500' },
-                        { title: 'Filing a Wrongful Death Lawsuit', status: 'Draft Ready', date: 'Just now', icon: AlertCircle, color: 'text-blue-500' },
-                      ].map((content, index) => (
-                        <div key={index} className="flex items-start space-x-3">
-                          <content.icon className={`h-4 w-4 mt-1 ${content.color}`} />
-                          <div className="flex-1 min-w-0">
-                            <p className="text-sm font-medium text-gray-900">{content.title}</p>
-                            <p className="text-sm text-gray-500">{content.status}</p>
-                            <p className="text-xs text-gray-400">{content.date}</p>
-                          </div>
-                          <Button variant="ghost" size="sm">
-                            <Eye className="h-4 w-4" />
-                          </Button>
-                        </div>
-                      ))}
-                    </div>
-                  </CardContent>
-                </Card>
-
-                <Card>
-                  <CardHeader>
-                    <CardTitle>Content Calendar</CardTitle>
-                    <CardDescription>Upcoming and scheduled publications</CardDescription>
-                  </CardHeader>
-                  <CardContent>
-                    <div className="space-y-4">
-                      {[
-                        { title: 'Workers Compensation Update', date: 'Tomorrow, 9:00 AM', type: 'Blog Post' },
-                        { title: 'Social Media: Case Study Highlight', date: 'Oct 30, 2:00 PM', type: 'Social Media' },
-                        { title: 'Newsletter: Monthly Legal Tips', date: 'Nov 1, 10:00 AM', type: 'Newsletter' },
-                        { title: 'Blog: Estate Planning Basics', date: 'Nov 3, 11:00 AM', type: 'Blog Post' },
-                      ].map((item, index) => (
-                        <div key={index} className="flex items-center justify-between p-3 border border-gray-200 rounded-lg">
-                          <div>
-                            <p className="text-sm font-medium text-gray-900">{item.title}</p>
-                            <p className="text-xs text-gray-500">{item.date}</p>
-                          </div>
-                          <Badge variant="outline">{item.type}</Badge>
-                        </div>
-                      ))}
-                    </div>
-                  </CardContent>
-                </Card>
-              </div>
-            </div>
-          )}
-
-          {activeTab === 'content' && (
-            <div className="space-y-6">
-              <div className="flex items-center justify-between">
-                <h2 className="text-3xl font-bold text-gray-900">Content Review</h2>
-                <Button variant="outline">Request New Content</Button>
+        <main className="min-w-0 flex-1 space-y-6 p-4 sm:p-6">
+          {tab === 'overview' && (
+            <>
+              <h2 className="text-2xl font-bold text-gray-900 sm:text-3xl">Overview</h2>
+              <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+                <Stat label="AI citation rate" value="21%" sub="of tracked questions cite your site · 8% at start" />
+                <Stat label="Firm named" value="38%" sub="of AI answers name the firm · 25% at start" />
+                <Stat label="Leads from tracked pages" value="26" sub="last 90 days · 20 the 90 days before" />
+                <Stat label="Awaiting your approval" value={String(QUEUE.length)} sub="changes in the review queue" />
               </div>
 
               <Card>
                 <CardHeader>
-                  <CardTitle>Pending Review</CardTitle>
-                  <CardDescription>AI-generated content awaiting your approval</CardDescription>
+                  <CardTitle>AI citation rate by cycle</CardTitle>
+                  <CardDescription>Share of the 24 tracked questions where an AI answer links to your site.</CardDescription>
                 </CardHeader>
                 <CardContent>
-                  <div className="space-y-4">
-                    {[
-                      { title: 'Understanding Statute of Limitations in Personal Injury Cases', excerpt: 'When you\'ve been injured due to someone else\'s negligence, understanding the statute of limitations...', wordCount: 847, readTime: '3 min read', status: 'Ready for Review' },
-                      { title: 'What to Do After a Slip and Fall Accident', excerpt: 'Slip and fall accidents can happen anywhere and at any time. Whether you\'re at a grocery store...', wordCount: 923, readTime: '4 min read', status: 'Minor Edits Needed' },
-                    ].map((content, index) => (
-                      <div key={index} className="p-4 border border-gray-200 rounded-lg">
-                        <div className="flex items-start justify-between mb-3">
-                          <div className="flex-1">
-                            <h3 className="font-semibold text-gray-900 mb-2">{content.title}</h3>
-                            <p className="text-sm text-gray-600 mb-3">{content.excerpt}</p>
-                            <div className="flex items-center space-x-4 text-xs text-gray-500">
-                              <span>{content.wordCount} words</span>
-                              <span>{content.readTime}</span>
-                              <Badge variant="secondary">{content.status}</Badge>
-                            </div>
-                          </div>
-                        </div>
-                        <div className="flex justify-between items-center">
-                          <div className="flex space-x-2">
-                            <Button variant="outline" size="sm">
-                              <Eye className="mr-1 h-3 w-3" />
-                              Preview
-                            </Button>
-                            <Button variant="outline" size="sm">
-                              <Edit className="mr-1 h-3 w-3" />
-                              Edit
-                            </Button>
-                          </div>
-                          <div className="flex space-x-2">
-                            <Button variant="outline" size="sm">Request Changes</Button>
-                            <Button size="sm">Approve & Schedule</Button>
-                          </div>
-                        </div>
-                      </div>
+                  <ul className="space-y-2">
+                    {CYCLES.map((c) => (
+                      <li key={c.label} className="grid grid-cols-[7rem_1fr_3rem] items-center gap-3 text-sm">
+                        <span className="text-gray-600">{c.label}</span>
+                        <span className="h-3 rounded bg-brand-muted-soft/60">
+                          <span className="block h-3 rounded bg-brand" style={{ width: `${(c.rate / 30) * 100}%` }} />
+                        </span>
+                        <span className="text-right font-medium text-gray-900">{c.rate}%</span>
+                      </li>
                     ))}
-                  </div>
+                  </ul>
                 </CardContent>
               </Card>
-            </div>
+            </>
           )}
 
-          {activeTab === 'analytics' && (
-            <div className="space-y-6">
-              <h2 className="text-3xl font-bold text-gray-900">Performance Analytics</h2>
-              
-              <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                <Card className="lg:col-span-2">
-                  <CardHeader>
-                    <CardTitle>Website Traffic Overview</CardTitle>
-                    <CardDescription>Monthly website visitors and page views</CardDescription>
-                  </CardHeader>
-                  <CardContent>
-                    <div className="h-64 bg-gray-100 rounded flex items-center justify-center">
-                      <p className="text-gray-500">Traffic Chart Placeholder</p>
-                    </div>
-                  </CardContent>
-                </Card>
-
-                <Card>
-                  <CardHeader>
-                    <CardTitle>Top Performing Content</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <div className="space-y-3">
-                      {[
-                        { title: 'Car Accident Claims Guide', views: '2,847', engagement: '12.3%' },
-                        { title: 'Medical Malpractice FAQ', views: '1,934', engagement: '9.8%' },
-                        { title: 'Workers Comp Benefits', views: '1,756', engagement: '8.9%' },
-                      ].map((content, index) => (
-                        <div key={index} className="flex justify-between items-center">
-                          <div>
-                            <p className="text-sm font-medium">{content.title}</p>
-                            <p className="text-xs text-gray-500">{content.views} views</p>
-                          </div>
-                          <Badge variant="outline">{content.engagement}</Badge>
-                        </div>
-                      ))}
-                    </div>
-                  </CardContent>
-                </Card>
+          {tab === 'review' && (
+            <>
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <h2 className="text-2xl font-bold text-gray-900 sm:text-3xl">Review queue</h2>
+                <Button asChild>
+                  <a href={`${REVIEW_SCREEN}/`} className="text-white visited:text-white hover:no-underline">
+                    Open review screen <ExternalLink className="h-4 w-4" />
+                  </a>
+                </Button>
               </div>
-            </div>
+              <p className="text-gray-600">
+                Each change opens on your review screen as a redline against the live page. Approve, edit or reject it there.
+                Nothing goes on your site until your staff put approved text in place.
+              </p>
+              <ul className="space-y-3">
+                {QUEUE.map((item) => (
+                  <li key={item.id}>
+                    <Card className="gap-3 py-4">
+                      <CardContent className="flex flex-col gap-3 px-4 sm:flex-row sm:items-center sm:justify-between">
+                        <div className="min-w-0">
+                          <div className="font-medium text-gray-900">{item.change}</div>
+                          <div className="text-sm text-gray-500">{item.page} · waiting {item.age}</div>
+                          <div className="mt-2 flex flex-wrap gap-2">
+                            {item.flags.map((f) => (
+                              <Badge key={f} className="border-transparent bg-red-100 text-red-800">
+                                <AlertTriangle aria-hidden="true" />
+                                {f}
+                              </Badge>
+                            ))}
+                            {item.verify > 0 && (
+                              <Badge className="border-transparent bg-amber-100 text-amber-900">
+                                {item.verify} fact{item.verify > 1 ? 's' : ''} to verify
+                              </Badge>
+                            )}
+                            {item.flags.length === 0 && item.verify === 0 && (
+                              <Badge className="border-transparent bg-emerald-100 text-emerald-800">No compliance flags</Badge>
+                            )}
+                          </div>
+                        </div>
+                        <Button variant="outline" size="sm" asChild>
+                          <a href={`${REVIEW_SCREEN}/review/${item.id}`} className="hover:no-underline">
+                            Review <ExternalLink className="h-4 w-4" />
+                          </a>
+                        </Button>
+                      </CardContent>
+                    </Card>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+
+          {tab === 'citations' && (
+            <>
+              <h2 className="text-2xl font-bold text-gray-900 sm:text-3xl">AI citations</h2>
+              <p className="text-gray-600">
+                The questions your clients ask, put to AI assistants each cycle. &quot;Cited&quot; means the answer links to
+                your site; &quot;named&quot; means it mentions the firm.
+              </p>
+              <Card>
+                <CardContent className="overflow-x-auto">
+                  <table className="w-full min-w-[36rem] text-left text-sm">
+                    <thead>
+                      <tr className="border-b text-brand-strong">
+                        <th className="py-2 pr-3">Question</th>
+                        <th className="py-2 pr-3">Cited</th>
+                        <th className="py-2 pr-3">Named</th>
+                        <th className="py-2">Cited instead</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {QUESTIONS.map((r) => (
+                        <tr key={r.q} className="border-b last:border-0">
+                          <td className="py-3 pr-3 text-gray-900">{r.q}</td>
+                          <td className={cn('py-3 pr-3 font-medium', r.cited ? 'text-emerald-700' : 'text-gray-400')}>{r.cited ? 'Yes' : 'No'}</td>
+                          <td className={cn('py-3 pr-3 font-medium', r.named ? 'text-emerald-700' : 'text-gray-400')}>{r.named ? 'Yes' : 'No'}</td>
+                          <td className="py-3 text-gray-600">{r.instead}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </CardContent>
+              </Card>
+            </>
+          )}
+
+          {tab === 'leads' && (
+            <>
+              <h2 className="text-2xl font-bold text-gray-900 sm:text-3xl">Leads</h2>
+              <p className="text-gray-600">
+                Leads by landing page, from the call and intake records you share. Each changed page is compared over the 90
+                days before and after the change went live; paid traffic is left out.
+              </p>
+              <Card>
+                <CardContent className="overflow-x-auto">
+                  <table className="w-full min-w-[32rem] text-left text-sm">
+                    <thead>
+                      <tr className="border-b text-brand-strong">
+                        <th className="py-2 pr-3">Page</th>
+                        <th className="py-2 pr-3">Before</th>
+                        <th className="py-2 pr-3">After</th>
+                        <th className="py-2">Result</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {LEADS.map((r) => (
+                        <tr key={r.page} className="border-b last:border-0">
+                          <td className="py-3 pr-3 font-mono text-gray-900">{r.page}</td>
+                          <td className="py-3 pr-3 text-gray-700">{r.before}</td>
+                          <td className="py-3 pr-3 text-gray-700">{r.after ?? '—'}</td>
+                          <td className="py-3 text-gray-700">{r.result}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </CardContent>
+              </Card>
+            </>
           )}
         </main>
       </div>
