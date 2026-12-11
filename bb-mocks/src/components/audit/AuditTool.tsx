@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { AuditReport } from "@/components/audit/AuditReport"
-import { isAuditResult, type AuditResult } from "@/lib/audit"
+import { errorMessage, readReport, type AuditApiReport } from "@/lib/audit"
 import { EXAMPLE_REPORT } from "@/lib/example-report"
 
 // Set at build time. Unset means the audit backend isn't live yet.
@@ -16,7 +16,7 @@ type State =
   | { kind: "idle" }
   | { kind: "loading" }
   | { kind: "error"; message: string }
-  | { kind: "done"; result: AuditResult }
+  | { kind: "done"; report: AuditApiReport }
 
 function normalizeUrl(raw: string): string | null {
   const s = raw.trim()
@@ -53,13 +53,18 @@ export function AuditTool() {
       })
       const body: unknown = await res.json().catch(() => null)
       if (!res.ok) {
-        const msg = body && typeof body === "object" && "error" in body ? String((body as { error: unknown }).error) : ""
-        throw new Error(msg || `The audit service answered ${res.status}.`)
+        setState({ kind: "error", message: errorMessage(res.status, body) })
+        return
       }
-      if (!isAuditResult(body)) throw new Error("The audit service sent a response we couldn't read.")
-      setState({ kind: "done", result: body })
-    } catch (err) {
-      setState({ kind: "error", message: err instanceof Error ? err.message : "Something went wrong. Please try again." })
+      const report = readReport(body)
+      setState(
+        report
+          ? { kind: "done", report }
+          : { kind: "error", message: "The audit service sent a response we couldn't read. Please try again." },
+      )
+    } catch {
+      // fetch rejects only when it got no answer at all.
+      setState({ kind: "error", message: "We couldn't reach the audit service. Check your connection and try again." })
     }
   }
 
@@ -95,12 +100,18 @@ export function AuditTool() {
           {!enabled && "The free audit is coming soon. Until then, you can see an example report below."}
           {enabled && state.kind === "idle" && "We fetch the one page you enter, the way a search engine would. It takes a few seconds."}
           {state.kind === "loading" && "Fetching and checking the page…"}
+          {state.kind === "done" && "Done. Your report is below."}
           {state.kind === "error" && <span className="text-red-700">{state.message}</span>}
         </p>
       </form>
 
       {state.kind === "done" && (
-        <AuditReport result={state.result} heading="Your report" />
+        <AuditReport
+          result={state.report.audit}
+          heading="Your report"
+          skipped={state.report.skipped}
+          truncated={state.report.truncated}
+        />
       )}
 
       {!enabled && (

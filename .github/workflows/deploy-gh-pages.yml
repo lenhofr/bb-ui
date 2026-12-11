@@ -29,6 +29,10 @@ jobs:
           cache-dependency-path: bb-mocks/package-lock.json
       - run: npm ci
       - run: npm run build
+        env:
+          # The free-audit API (barrister-booster repo, infra/audit). Public, not
+          # a secret. Remove it to turn the /audit/ form off.
+          NEXT_PUBLIC_AUDIT_API: https://x4sk9nvhi0.execute-api.us-east-1.amazonaws.com
       - uses: actions/upload-pages-artifact@v3
         with:
           path: bb-mocks/out

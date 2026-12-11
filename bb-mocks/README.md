@@ -53,9 +53,10 @@ fact but "45 percent" does.
 
 ## Audit page
 
-The audit backend (a Lambda around lawloop's audit) doesn't exist yet. Set
-`NEXT_PUBLIC_AUDIT_API` at build time to turn the form on; without it the page
-shows a labelled example report for a fictional firm. The API contract is in
+The form calls the free-audit API (`apps/audit-lambda` in the barrister-booster
+repo). `NEXT_PUBLIC_AUDIT_API` turns it on at build time, and the deploy workflow
+sets it; without it the page shows a labelled example report for a fictional
+firm. The API contract, and how to run it locally, are in
 [`docs/audit-api.md`](docs/audit-api.md).
 
 ## Deployment
