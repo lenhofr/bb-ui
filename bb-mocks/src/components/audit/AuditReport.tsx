@@ -1,4 +1,4 @@
-import { CATEGORIES, CATEGORY_NAMES, failedChecks, type AuditResult } from "@/lib/audit"
+import { CATEGORIES, CATEGORY_NAMES, failedChecks, type AuditApiReport, type AuditResult } from "@/lib/audit"
 import { Card, CardContent } from "@/components/ui/card"
 import { cn } from "@/lib/utils"
 
@@ -13,7 +13,17 @@ function fmt(n: number | undefined) {
 }
 
 // Shows one audit result: the scores, then the failed checks with their fixes.
-export function AuditReport({ result, heading }: { result: AuditResult; heading: string }) {
+export function AuditReport({
+  result,
+  heading,
+  skipped = [],
+  truncated = false,
+}: {
+  result: AuditResult
+  heading: string
+  skipped?: AuditApiReport["skipped"]
+  truncated?: boolean
+}) {
   const passed = result.checks.filter((c) => c.passed).length
   return (
     <section aria-labelledby="report-heading" className="space-y-8">
@@ -45,6 +55,10 @@ export function AuditReport({ result, heading }: { result: AuditResult; heading:
         The page passed {passed} of {result.checks.length} checks. Here is what to fix, most important first.
       </p>
 
+      {truncated && (
+        <p className="text-sm text-gray-600">This page is very large, so we scored only its first 5 MB.</p>
+      )}
+
       {CATEGORIES.map((cat) => {
         const failed = failedChecks(result, cat)
         return (
@@ -71,6 +85,14 @@ export function AuditReport({ result, heading }: { result: AuditResult; heading:
           </div>
         )
       })}
+
+      {skipped.length > 0 && (
+        <p className="text-sm text-gray-600">
+          <strong>Not scored:</strong> {skipped.length === 1 ? "one check needs" : `${skipped.length} checks need`}{" "}
+          details we didn&apos;t ask you for ({skipped.map((s) => s.needs).join("; ")}). They don&apos;t count against
+          your score.
+        </p>
+      )}
     </section>
   )
 }
