@@ -1,0 +1,68 @@
+name: Deploy AWS (bb-mocks)
+
+# Uploads the marketing site to S3 and CloudFront, which will serve
+# barristerbooster.com. GitHub Pages keeps serving preview.barristerbooster.com
+# from deploy-gh-pages.yml.
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+# Never cancel a deploy halfway through its upload.
+concurrency:
+  group: deploy-aws
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ./bb-mocks
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: bb-mocks/package-lock.json
+      - run: npm ci
+      - run: npm run build
+        env:
+          # The same value as in deploy-gh-pages.yml. Change both.
+          NEXT_PUBLIC_AUDIT_API: https://x4sk9nvhi0.execute-api.us-east-1.amazonaws.com
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: bb-mocks/out
+          if-no-files-found: error
+          retention-days: 7
+
+  # Separate from the build, so npm packages never run with AWS access.
+  deploy:
+    needs: build
+    # The AWS role only trusts main.
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: bb-mocks/out
+      # Identifiers, not secrets: the role can only be used from this repo's
+      # main branch, and can only update this one site.
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::217354297026:role/bb-prod-site-deploy
+          aws-region: us-east-1
+      - run: bb-mocks/scripts/deploy-aws.sh
+        env:
+          BUCKET: bb-prod-site-217354297026
+          DISTRIBUTION_ID: E292XBMWMEJ3KS

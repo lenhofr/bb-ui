@@ -62,6 +62,15 @@ firm. The API contract, and how to run it locally, are in
 ## Deployment
 
 Pushing to `main` or `Phase1UI` deploys `out/` to preview.barristerbooster.com
-via `.github/workflows/deploy-gh-pages.yml`. Canonical URLs, the sitemap and
+via `.github/workflows/deploy-gh-pages.yml`.
+
+Pushing to `main` also uploads it to S3 and CloudFront
+(https://d14viy9g197qqr.cloudfront.net) via `.github/workflows/deploy-aws.yml`
+and `scripts/deploy-aws.sh`. That copy becomes barristerbooster.com when the
+root domain is switched; the hosting and the steps are in the barrister-booster
+repo (`infra/site`, `docs/plans/dns.md`). The audit form can't be submitted on
+the `cloudfront.net` address, because the API only accepts our own domains.
+
+Canonical URLs, the sitemap and
 Open Graph tags point at `https://barristerbooster.com` (`SITE_URL` in
 `src/lib/site.ts`), the domain this site is meant for.
