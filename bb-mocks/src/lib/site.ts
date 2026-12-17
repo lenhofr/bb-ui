@@ -5,7 +5,7 @@ export const SITE_NAME = "Barrister Booster"
 
 // Jesse's inbox until barristerbooster.com has its own (Rob, 2026-12-17). Set
 // PLACEHOLDER_CONTACT to true to label an address as not yet monitored.
-export const CONTACT_EMAIL = "jesse@jesseforeman.com"
+export const CONTACT_EMAIL = "info@jesseforeman.com"
 export const PLACEHOLDER_CONTACT = false
 
 // Shown on the homepage as "Last updated" and used as dateModified in JSON-LD.
