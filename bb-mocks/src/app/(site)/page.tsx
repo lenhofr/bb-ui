@@ -381,7 +381,10 @@ export default function HomePage() {
             tell you plainly what we&apos;d change and whether we think it&apos;s worth doing.
           </p>
           <p className="mt-6 text-lg">
-            Email: <span className="font-semibold">{CONTACT_EMAIL}</span>
+            Email:{" "}
+            <a href={`mailto:${CONTACT_EMAIL}`} className="font-semibold text-white underline visited:text-white">
+              {CONTACT_EMAIL}
+            </a>
             {PLACEHOLDER_CONTACT && (
               <span className="ml-2 rounded bg-white/15 px-2 py-0.5 text-sm text-brand-muted-soft">
                 placeholder address, not yet monitored
