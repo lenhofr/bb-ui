@@ -3,15 +3,15 @@
 export const SITE_URL = "https://barristerbooster.com"
 export const SITE_NAME = "Barrister Booster"
 
-// TODO(Rob): replace with the real, monitored address. The page labels it as a
-// placeholder until PLACEHOLDER_CONTACT is false.
-export const CONTACT_EMAIL = "hello@barristerbooster.com"
-export const PLACEHOLDER_CONTACT = true
+// Jesse's inbox until barristerbooster.com has its own (Rob, 2026-12-17). Set
+// PLACEHOLDER_CONTACT to true to label an address as not yet monitored.
+export const CONTACT_EMAIL = "jesse@jesseforeman.com"
+export const PLACEHOLDER_CONTACT = false
 
 // Shown on the homepage as "Last updated" and used as dateModified in JSON-LD.
 // Bump it whenever the homepage copy changes.
-export const LAST_UPDATED = "2026-12-11"
-export const LAST_UPDATED_LABEL = "December 11, 2026"
+export const LAST_UPDATED = "2026-12-17"
+export const LAST_UPDATED_LABEL = "December 17, 2026"
 
 // Public profiles for Organization sameAs (LinkedIn, Google Business Profile, ...).
 // Empty until Barrister Booster has them; lawloop's geo.same_as check fails until then.
