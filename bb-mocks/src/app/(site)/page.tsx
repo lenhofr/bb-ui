@@ -12,6 +12,7 @@ import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { JsonLd } from "@/components/site/JsonLd"
+import { ContactForm } from "@/components/site/ContactForm"
 import {
   CONTACT_EMAIL,
   LAST_UPDATED,
@@ -22,6 +23,9 @@ import {
   SITE_URL,
 } from "@/lib/site"
 import { BarChart3, CheckCircle2, FileSearch, PenLine, Scale, ShieldCheck } from "lucide-react"
+
+// The contact form shows only when the API is set at build time (ContactForm).
+const API_LIVE = Boolean(process.env.NEXT_PUBLIC_AUDIT_API)
 
 export const metadata: Metadata = {
   title: { absolute: "AI Search Visibility for Law Firms | Barrister Booster" },
@@ -380,8 +384,11 @@ export default function HomePage() {
             Tell us about your firm, your practice areas and your website. We&apos;ll look at a few of your pages and
             tell you plainly what we&apos;d change and whether we think it&apos;s worth doing.
           </p>
+          <div className="mt-8">
+            <ContactForm />
+          </div>
           <p className="mt-6 text-lg">
-            Email:{" "}
+            {API_LIVE ? "Or email" : "Email"}:{" "}
             <a href={`mailto:${CONTACT_EMAIL}`} className="font-semibold text-white underline visited:text-white">
               {CONTACT_EMAIL}
             </a>
