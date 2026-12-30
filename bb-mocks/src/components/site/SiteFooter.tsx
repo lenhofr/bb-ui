@@ -1,5 +1,6 @@
 import Link from "next/link"
 import Logo from "@/components/Logo"
+import { CONTACT_EMAIL } from "@/lib/site"
 
 export function SiteFooter() {
   return (
@@ -20,6 +21,7 @@ export function SiteFooter() {
             <li><Link href="/audit/" className="text-brand-muted-soft visited:text-brand-muted-soft hover:text-white">Free AI visibility audit</Link></li>
             <li><Link href="/#faq" className="text-brand-muted-soft visited:text-brand-muted-soft hover:text-white">FAQ</Link></li>
             <li><Link href="/#contact" className="text-brand-muted-soft visited:text-brand-muted-soft hover:text-white">Contact</Link></li>
+            <li><a href={`mailto:${CONTACT_EMAIL}`} className="text-brand-muted-soft visited:text-brand-muted-soft hover:text-white">{CONTACT_EMAIL}</a></li>
           </ul>
         </nav>
         <p className="text-sm md:text-right">
