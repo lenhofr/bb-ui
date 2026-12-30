@@ -30,7 +30,7 @@ shouldn't claim any. Don't add proof until it's real.
 
 Where to change things:
 
-- Site-wide facts (contact email, "last updated" date, `sameAs` profiles,
+- Site-wide facts (contact email, promised reply time, "last updated" date, `sameAs` profiles,
   description): `src/lib/site.ts`. The contact address is a labelled
   placeholder until `PLACEHOLDER_CONTACT` is set to `false`.
 - Homepage copy and FAQ: `src/app/(site)/page.tsx`. The FAQ feeds both the

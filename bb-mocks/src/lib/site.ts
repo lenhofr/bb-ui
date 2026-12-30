@@ -8,10 +8,14 @@ export const SITE_NAME = "Barrister Booster"
 export const CONTACT_EMAIL = "info@barristerbooster.com"
 export const PLACEHOLDER_CONTACT = false
 
+// How soon someone answers a contact-form message. It's a promise: change it if
+// the team can't keep it.
+export const REPLY_TIME = "within one business day"
+
 // Shown on the homepage as "Last updated" and used as dateModified in JSON-LD.
 // Bump it whenever the homepage copy changes.
-export const LAST_UPDATED = "2026-12-17"
-export const LAST_UPDATED_LABEL = "December 17, 2026"
+export const LAST_UPDATED = "2026-12-30"
+export const LAST_UPDATED_LABEL = "December 30, 2026"
 
 // Public profiles for Organization sameAs (LinkedIn, Google Business Profile, ...).
 // Empty until Barrister Booster has them; lawloop's geo.same_as check fails until then.
