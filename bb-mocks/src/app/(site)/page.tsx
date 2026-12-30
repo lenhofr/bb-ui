@@ -14,18 +14,13 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { JsonLd } from "@/components/site/JsonLd"
 import { ContactForm } from "@/components/site/ContactForm"
 import {
-  CONTACT_EMAIL,
   LAST_UPDATED,
   LAST_UPDATED_LABEL,
   OG_DEFAULTS,
-  PLACEHOLDER_CONTACT,
   SITE_DESCRIPTION,
   SITE_URL,
 } from "@/lib/site"
 import { BarChart3, CheckCircle2, FileSearch, PenLine, Scale, ShieldCheck } from "lucide-react"
-
-// The contact form shows only when the API is set at build time (ContactForm).
-const API_LIVE = Boolean(process.env.NEXT_PUBLIC_AUDIT_API)
 
 export const metadata: Metadata = {
   title: { absolute: "AI Search Visibility for Law Firms | Barrister Booster" },
@@ -379,31 +374,13 @@ export default function HomePage() {
       {/* Contact */}
       <section id="contact" className="scroll-mt-20 bg-gradient-to-br from-brand to-brand-strong text-white">
         <div className="mx-auto max-w-4xl px-4 py-16 sm:px-6">
-          <h2 className="text-2xl font-bold sm:text-3xl">How do I talk to Barrister Booster?</h2>
+          <h2 className="text-2xl font-bold sm:text-3xl">Talk to us about your firm</h2>
           <p className="mt-4 text-lg text-brand-muted-soft">
-            Tell us about your firm, your practice areas and your website. We&apos;ll look at a few of your pages and
+            Tell us about your practice areas and your website. We&apos;ll look at a few of your pages and
             tell you plainly what we&apos;d change and whether we think it&apos;s worth doing.
           </p>
           <div className="mt-8">
             <ContactForm />
-          </div>
-          <p className="mt-6 text-lg">
-            {API_LIVE ? "Or email" : "Email"}:{" "}
-            <a href={`mailto:${CONTACT_EMAIL}`} className="font-semibold text-white underline visited:text-white">
-              {CONTACT_EMAIL}
-            </a>
-            {PLACEHOLDER_CONTACT && (
-              <span className="ml-2 rounded bg-white/15 px-2 py-0.5 text-sm text-brand-muted-soft">
-                placeholder address, not yet monitored
-              </span>
-            )}
-          </p>
-          <div className="mt-8">
-            <Button asChild size="lg" className="bg-white text-brand hover:bg-brand-muted-soft">
-              <Link href="/audit/" className="text-brand visited:text-brand hover:no-underline">
-                Start with a free audit
-              </Link>
-            </Button>
           </div>
         </div>
       </section>
